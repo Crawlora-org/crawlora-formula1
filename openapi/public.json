@@ -1,0 +1,5015 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "formula1.AwardEnum": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.AwardRound": {
+      "properties": {
+        "grand_prix": {
+          "description": "GrandPrix is the short Grand Prix name.",
+          "example": "Australia",
+          "type": "string"
+        },
+        "meeting_id": {
+          "description": "MeetingID is the numeric meeting key the round links to.",
+          "example": 1279,
+          "type": "integer"
+        },
+        "round": {
+          "description": "Round is the 1-based championship round.",
+          "example": 1,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the winner's team for a driver award.",
+          "example": "Mercedes",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time is the award time or value the row renders.",
+          "example": "1:18.518",
+          "type": "string"
+        },
+        "winner": {
+          "description": "Winner is the award winner's name or, for the fastest-pit-stop\naward, the winning team.",
+          "example": "George Russell",
+          "type": "string"
+        },
+        "winner_tla": {
+          "description": "WinnerTLA is the winner's three-letter abbreviation when the award\nis a driver award.",
+          "example": "RUS",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.CalendarMeeting": {
+      "properties": {
+        "completed": {
+          "description": "Completed reports whether the card shows the completed-round marker\n(the chequered-flag badge icon).",
+          "example": true,
+          "type": "boolean"
+        },
+        "country": {
+          "description": "Country is the country name from the card's flag title.",
+          "example": "Brazil",
+          "type": "string"
+        },
+        "date_text": {
+          "description": "DateText is the raw weekend date text the card renders.",
+          "example": "06 - 08 Nov",
+          "type": "string"
+        },
+        "end_date": {
+          "description": "EndDate is the parsed weekend end date in YYYY-MM-DD, when parseable.",
+          "example": "2026-11-08",
+          "type": "string"
+        },
+        "event_slug": {
+          "description": "EventSlug is the race-hub slug for the weekend. It is a different\nslug space from the results-archive slug.",
+          "example": "brazil",
+          "type": "string"
+        },
+        "is_test_event": {
+          "description": "IsTestEvent marks pre-season testing.",
+          "example": false,
+          "type": "boolean"
+        },
+        "official_name": {
+          "description": "OfficialName is the full official Grand Prix name.",
+          "example": "FORMULA 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026",
+          "type": "string"
+        },
+        "round": {
+          "description": "Round is the championship round; null for a pre-season test.",
+          "example": 20,
+          "type": "integer"
+        },
+        "short_name": {
+          "description": "ShortName is the short event name the card renders.",
+          "example": "Brazil",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "StartDate is the parsed weekend start date in YYYY-MM-DD, when the\ncard's date text could be parsed.",
+          "example": "2026-11-06",
+          "type": "string"
+        },
+        "status": {
+          "description": "Status is completed or upcoming.",
+          "example": "completed",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.Circuit": {
+      "properties": {
+        "first_grand_prix": {
+          "description": "FirstGrandPrix is the year the circuit first hosted a Grand Prix.",
+          "example": 1973,
+          "type": "integer"
+        },
+        "laps": {
+          "description": "Laps is the scheduled race lap count.",
+          "example": 71,
+          "type": "integer"
+        },
+        "length_km": {
+          "description": "LengthKM is the parsed circuit length in kilometres.",
+          "example": 4.309,
+          "type": "number"
+        },
+        "length_text": {
+          "description": "LengthText is the rendered circuit length, such as 4.309km.",
+          "example": "4.309km",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the circuit short name from the page title.",
+          "example": "Sao Paulo",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverGridResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "drivers": {
+          "description": "Drivers is the current race grid.",
+          "items": {
+            "$ref": "#/definitions/formula1.GridDriver"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the site's grid page currently displays.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverInfo": {
+      "properties": {
+        "career_stats": {
+          "description": "CareerStats are the career statistics.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        },
+        "country": {
+          "description": "Country is the nationality line the profile renders, when present.",
+          "example": "Italy",
+          "type": "string"
+        },
+        "first_name": {
+          "description": "FirstName and LastName are the two name parts the page title\ncarries.",
+          "example": "Kimi",
+          "type": "string"
+        },
+        "full_name": {
+          "description": "FullName is the title's full name.",
+          "example": "Kimi Antonelli",
+          "type": "string"
+        },
+        "last_name": {
+          "example": "Antonelli",
+          "type": "string"
+        },
+        "number": {
+          "description": "Number is the car number line the profile renders, when present.",
+          "example": "12",
+          "type": "string"
+        },
+        "profile_stats": {
+          "description": "ProfileStats are the identity facts such as date and place of birth.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the season statistics describe.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "season_stats": {
+          "description": "SeasonStats are the current-season statistics.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Slug is the requested profile slug.",
+          "example": "kimi-antonelli",
+          "type": "string"
+        },
+        "team": {
+          "description": "Team is the constructor the profile title names.",
+          "example": "Mercedes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverLink": {
+      "properties": {
+        "name": {
+          "description": "Name is the driver's full name.",
+          "example": "George Russell",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the driver profile slug.",
+          "example": "george-russell",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the driver profile page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "driver": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/formula1.DriverInfo"
+            }
+          ],
+          "description": "Driver is the parsed profile."
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverSeasonResultsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "driver": {
+          "description": "Driver is the display name from the page title.",
+          "example": "KIMI ANTONELLI",
+          "type": "string"
+        },
+        "driver_code": {
+          "description": "DriverCode is the site's driver code, the real key of the page.",
+          "example": "ANDANT01",
+          "type": "string"
+        },
+        "driver_slug": {
+          "description": "DriverSlug is the driver profile slug from the request (decorative on\nthe upstream page).",
+          "example": "kimi-antonelli",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "rounds": {
+          "description": "Rounds is the round-ordered result list.",
+          "items": {
+            "$ref": "#/definitions/formula1.DriverSeasonRound"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the rows belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverSeasonRound": {
+      "properties": {
+        "date": {
+          "description": "Date is the raw weekend date text the page renders.",
+          "example": "08 Mar",
+          "type": "string"
+        },
+        "grand_prix": {
+          "description": "GrandPrix is the short Grand Prix name.",
+          "example": "Australia",
+          "type": "string"
+        },
+        "points": {
+          "description": "Points is the points the driver scored in that round.",
+          "example": 18,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the numeric finishing position, when the cell is numeric.",
+          "example": 2,
+          "type": "integer"
+        },
+        "position_text": {
+          "description": "PositionText carries a non-numeric classification such as DNF, NC or\nDSQ; the numeric position stays null for those rows.",
+          "example": "DNF",
+          "type": "string"
+        },
+        "round": {
+          "description": "Round is the 1-based championship round of the meeting this row links\nto, joined by meeting id from the season's results archive table (the\nsame value Meeting.Round carries). It is not the row's position: the\npage lists only rounds the driver appears in. It is omitted (0) when the\nmeeting is not in the season's results table.",
+          "example": 4,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the constructor the driver raced for in that round.",
+          "example": "Mercedes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverStanding": {
+      "properties": {
+        "driver": {
+          "description": "Driver is the driver's full name.",
+          "example": "Kimi Antonelli",
+          "type": "string"
+        },
+        "driver_code": {
+          "description": "DriverCode is the site's driver code from the profile link.",
+          "example": "ANDANT01",
+          "type": "string"
+        },
+        "driver_slug": {
+          "description": "DriverSlug is the driver profile slug from the same link.",
+          "example": "kimi-antonelli",
+          "type": "string"
+        },
+        "driver_tla": {
+          "description": "DriverTLA is the driver's three-letter abbreviation.",
+          "example": "ANT",
+          "type": "string"
+        },
+        "driver_url": {
+          "description": "DriverURL is the driver's season standings page.",
+          "type": "string"
+        },
+        "nationality": {
+          "description": "Nationality is the three-letter nationality the table renders.",
+          "example": "ITA",
+          "type": "string"
+        },
+        "points": {
+          "description": "Points is the season points total.",
+          "example": 390,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the championship position.",
+          "example": 1,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the constructor the driver scored for.",
+          "example": "Mercedes",
+          "type": "string"
+        },
+        "team_slug": {
+          "description": "TeamSlug is the team identifier from the team link.",
+          "example": "mercedes",
+          "type": "string"
+        },
+        "team_url": {
+          "description": "TeamURL is the team's season standings page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.DriverStandingsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the standings belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "standings": {
+          "description": "Standings is the position-ordered table.",
+          "items": {
+            "$ref": "#/definitions/formula1.DriverStanding"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.EnumValue": {
+      "properties": {
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyCircuitsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyPlayerStatsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyPlayersResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyReferenceResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyScheduleResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FantasyTranslationsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FiltersData": {
+      "properties": {
+        "awards": {
+          "items": {
+            "$ref": "#/definitions/formula1.AwardEnum"
+          },
+          "type": "array"
+        },
+        "current_season": {
+          "type": "integer"
+        },
+        "json_assemblies": {
+          "description": "JSONAssemblies are the editorial assembly content types with their\neither/or input contracts.",
+          "items": {
+            "$ref": "#/definitions/formula1.EnumValue"
+          },
+          "type": "array"
+        },
+        "json_awards": {
+          "items": {
+            "$ref": "#/definitions/formula1.EnumValue"
+          },
+          "type": "array"
+        },
+        "json_editorial_resources": {
+          "items": {
+            "$ref": "#/definitions/formula1.EnumValue"
+          },
+          "type": "array"
+        },
+        "json_results_datasets": {
+          "description": "JSONResultsDatasets, JSONAwards and JSONEditorialResources are the\nclosed sets of the JSON API routes.",
+          "items": {
+            "$ref": "#/definitions/formula1.EnumValue"
+          },
+          "type": "array"
+        },
+        "json_season_ranges": {
+          "items": {
+            "$ref": "#/definitions/formula1.SeasonRange"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "season_ranges": {
+          "items": {
+            "$ref": "#/definitions/formula1.SeasonRange"
+          },
+          "type": "array"
+        },
+        "session_views": {
+          "items": {
+            "$ref": "#/definitions/formula1.SessionEnum"
+          },
+          "type": "array"
+        },
+        "verified_on": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.FiltersResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/formula1.FiltersData"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.GridDriver": {
+      "properties": {
+        "country": {
+          "description": "Country is the nationality from the card's flag, when present.",
+          "example": "Thailand",
+          "type": "string"
+        },
+        "first_name": {
+          "description": "FirstName and LastName are the two name parts the card renders.",
+          "example": "Alexander",
+          "type": "string"
+        },
+        "full_name": {
+          "description": "FullName is the joined name.",
+          "example": "Alexander Albon",
+          "type": "string"
+        },
+        "last_name": {
+          "example": "Albon",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the driver profile slug.",
+          "example": "alexander-albon",
+          "type": "string"
+        },
+        "team": {
+          "description": "Team is the constructor the card names.",
+          "example": "Williams",
+          "type": "string"
+        },
+        "team_colour": {
+          "description": "TeamColour is the card's team colour hex value, when present.",
+          "example": "#1868db",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the driver profile page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.GridTeam": {
+      "properties": {
+        "colour": {
+          "description": "Colour is the card's team colour hex value, when present.",
+          "example": "#00a1e8",
+          "type": "string"
+        },
+        "drivers": {
+          "description": "Drivers are the drivers the card names.",
+          "items": {
+            "$ref": "#/definitions/formula1.GridTeamDriver"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the team name the card renders.",
+          "example": "Alpine",
+          "type": "string"
+        },
+        "slug": {
+          "description": "Slug is the team profile slug.",
+          "example": "alpine",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL is the team profile page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.GridTeamDriver": {
+      "properties": {
+        "first_name": {
+          "description": "FirstName and LastName are the two name parts the card renders.",
+          "example": "Pierre",
+          "type": "string"
+        },
+        "full_name": {
+          "description": "FullName is the joined name.",
+          "example": "Pierre Gasly",
+          "type": "string"
+        },
+        "last_name": {
+          "example": "Gasly",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.HubResultRow": {
+      "properties": {
+        "driver": {
+          "description": "Driver is the driver's name.",
+          "example": "Lando Norris",
+          "type": "string"
+        },
+        "driver_tla": {
+          "description": "DriverTLA is the driver's three-letter abbreviation.",
+          "example": "NOR",
+          "type": "string"
+        },
+        "points": {
+          "description": "Points is the points scored.",
+          "example": 25,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the classification position.",
+          "example": 1,
+          "type": "integer"
+        },
+        "time": {
+          "description": "Time is the classified time or gap.",
+          "example": "1:35:23.504",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.HubSession": {
+      "properties": {
+        "anchor": {
+          "description": "Anchor is the schedule anchor the page uses, such as #Race.",
+          "example": "#Race",
+          "type": "string"
+        },
+        "end": {
+          "example": "2026-11-08T19:00:00.000Z",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the session name, such as Practice 1 - São Paulo Grand Prix.",
+          "example": "Race - São Paulo Grand Prix",
+          "type": "string"
+        },
+        "start": {
+          "description": "Start and End are the scheduled UTC timestamps.",
+          "example": "2026-11-08T17:00:00.000Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONAwardOption": {
+      "properties": {
+        "text": {
+          "example": "Pirelli Pole Position",
+          "type": "string"
+        },
+        "value": {
+          "example": "/v1/fom-results-extension/pole-positions?season=2026",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONAwardsResponse": {
+      "properties": {
+        "awards": {
+          "items": {
+            "$ref": "#/definitions/formula1.JSONAwardOption"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONConstructorOption": {
+      "properties": {
+        "teamAccessibleColourCode": {
+          "example": "5c0012",
+          "type": "string"
+        },
+        "teamColourCode": {
+          "example": "e8002d",
+          "type": "string"
+        },
+        "teamLogoImage": {
+          "$ref": "#/definitions/formula1.JSONImage"
+        },
+        "text": {
+          "example": "Ferrari",
+          "type": "string"
+        },
+        "value": {
+          "example": "Ferrari",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONConstructorsResponse": {
+      "properties": {
+        "constructors": {
+          "items": {
+            "$ref": "#/definitions/formula1.JSONConstructorOption"
+          },
+          "type": "array"
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONDatasetOption": {
+      "properties": {
+        "editorialSessionType": {
+          "example": "Race",
+          "type": "string"
+        },
+        "isAvailable": {
+          "example": true,
+          "type": "boolean"
+        },
+        "isSessionResult": {
+          "example": true,
+          "type": "boolean"
+        },
+        "text": {
+          "example": "Race Result",
+          "type": "string"
+        },
+        "value": {
+          "example": "race?meeting=1299",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONDriverAssemblyResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONDriverOption": {
+      "properties": {
+        "driverAvatarImage": {
+          "$ref": "#/definitions/formula1.JSONImage"
+        },
+        "driverFirstName": {
+          "example": "Kimi",
+          "type": "string"
+        },
+        "driverLastName": {
+          "example": "Antonelli",
+          "type": "string"
+        },
+        "driverNameFormat": {
+          "example": "LastNameIsPrimary",
+          "type": "string"
+        },
+        "driverShortName": {
+          "example": "K. Antonelli",
+          "type": "string"
+        },
+        "teamAccessibleColourCode": {
+          "example": "067e6a",
+          "type": "string"
+        },
+        "teamColourCode": {
+          "example": "27f4d2",
+          "type": "string"
+        },
+        "text": {
+          "example": "Antonelli, Kimi",
+          "type": "string"
+        },
+        "value": {
+          "example": "ANDANT01",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONDriversResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "drivers": {
+          "items": {
+            "$ref": "#/definitions/formula1.JSONDriverOption"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONEditorialResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONEventTrackerResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONImage": {
+      "properties": {
+        "default_image": {
+          "type": "string"
+        },
+        "public_id": {
+          "example": "common/f1/2026/mercedes/2026mercedeslogowhite",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONMeetingDatasetsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "datasets": {
+          "items": {
+            "$ref": "#/definitions/formula1.JSONDatasetOption"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "meeting_id": {
+          "example": 1299,
+          "type": "integer"
+        },
+        "season": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONMeetingOption": {
+      "properties": {
+        "isDefault": {
+          "example": true,
+          "type": "boolean"
+        },
+        "meetingCountryCode": {
+          "example": "BRA",
+          "type": "string"
+        },
+        "meetingIsoCountryName": {
+          "example": "Brazil",
+          "type": "string"
+        },
+        "text": {
+          "example": "Brazil",
+          "type": "string"
+        },
+        "value": {
+          "example": 1299,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONMeetingsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "meetings": {
+          "items": {
+            "$ref": "#/definitions/formula1.JSONMeetingOption"
+          },
+          "type": "array"
+        },
+        "season": {
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONRaceAssemblyResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONResultsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONSeasonAwardResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.JSONTeamAssemblyResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the upstream JSON payload, unchanged.",
+          "type": "object"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Params echoes the validated selectors used for the read.",
+          "type": "object"
+        },
+        "resource": {
+          "description": "Resource is the upstream resource family, such as fom-results.",
+          "example": "fom-results",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.Meeting": {
+      "properties": {
+        "date": {
+          "description": "Date is the raw weekend date text the upstream table renders.",
+          "example": "08 Nov",
+          "type": "string"
+        },
+        "grand_prix": {
+          "description": "GrandPrix is the short Grand Prix name the table renders.",
+          "example": "Brazil",
+          "type": "string"
+        },
+        "laps": {
+          "description": "Laps is the winner's completed lap count.",
+          "example": 71,
+          "type": "integer"
+        },
+        "meeting_id": {
+          "description": "MeetingID is the site's numeric meeting key, the only stable race id.",
+          "example": 1299,
+          "type": "integer"
+        },
+        "results_slug": {
+          "description": "ResultsSlug is the results-archive slug for the meeting. It is a\ndifferent slug space from the race-hub event slug.",
+          "example": "brazil",
+          "type": "string"
+        },
+        "round": {
+          "description": "Round is the 1-based championship round in the season's results order.",
+          "example": 20,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the winner's team.",
+          "example": "McLaren",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time is the winner's race time.",
+          "example": "1:35:23.504",
+          "type": "string"
+        },
+        "winner": {
+          "description": "Winner is the race winner's name, empty until the race runs.",
+          "example": "Lando Norris",
+          "type": "string"
+        },
+        "winner_tla": {
+          "description": "WinnerTLA is the winner's three-letter abbreviation.",
+          "example": "NOR",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.MeetingsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "meetings": {
+          "description": "Meetings is the round-ordered meeting list.",
+          "items": {
+            "$ref": "#/definitions/formula1.Meeting"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the meetings belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.RaceCalendarResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "meetings": {
+          "description": "Meetings is the calendar in page order. Completed status is derived\nfrom the card's own chequered-flag badge; winners come from the\nseason-results route.",
+          "items": {
+            "$ref": "#/definitions/formula1.CalendarMeeting"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the calendar belongs to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.RaceHubResponse": {
+      "properties": {
+        "address": {
+          "example": "São Paulo, Brazil",
+          "type": "string"
+        },
+        "circuit": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/formula1.Circuit"
+            }
+          ],
+          "description": "Circuit is the circuit facts block."
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "description": {
+          "description": "Description is the hub's own summary line.",
+          "type": "string"
+        },
+        "end_date": {
+          "example": "2026-11-08T23:59:59.999Z",
+          "type": "string"
+        },
+        "event_slug": {
+          "description": "EventSlug is the requested race-hub slug.",
+          "example": "brazil",
+          "type": "string"
+        },
+        "event_status": {
+          "description": "EventStatus is the schema.org event status URL.",
+          "example": "https://schema.org/EventScheduled",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "location": {
+          "description": "Location and Address are the host city and country.",
+          "example": "São Paulo",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name is the official Grand Prix name from the structured data.",
+          "example": "FORMULA 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026",
+          "type": "string"
+        },
+        "official_name": {
+          "description": "OfficialName is the card's official name when the hub renders one.",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the weekend belongs to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "sessions": {
+          "description": "Sessions is the published session schedule.",
+          "items": {
+            "$ref": "#/definitions/formula1.HubSession"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "StartDate and EndDate are the weekend bounds from the structured\ndata.",
+          "example": "2026-11-06T00:00:00.000Z",
+          "type": "string"
+        },
+        "top_results": {
+          "description": "TopResults is the completed race's top-five table; it is empty\nbefore the race runs.",
+          "items": {
+            "$ref": "#/definitions/formula1.HubResultRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.Season": {
+      "properties": {
+        "current": {
+          "description": "Current marks the season the site is currently showing.",
+          "example": true,
+          "type": "boolean"
+        },
+        "season": {
+          "description": "Season is the four-digit championship year.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "url": {
+          "description": "URL is the season's results page.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SeasonAwardsResponse": {
+      "properties": {
+        "award": {
+          "description": "Award is the requested canonical award value.",
+          "example": "pole-positions",
+          "type": "string"
+        },
+        "award_label": {
+          "description": "AwardLabel is the page's own award title.",
+          "example": "Pirelli Pole Position",
+          "type": "string"
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "rounds": {
+          "description": "Rounds is the round-ordered winner list.",
+          "items": {
+            "$ref": "#/definitions/formula1.AwardRound"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the award belongs to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SeasonRange": {
+      "properties": {
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "resource": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SeasonResult": {
+      "properties": {
+        "date": {
+          "description": "Date is the raw date text the upstream table renders.",
+          "example": "08 Nov",
+          "type": "string"
+        },
+        "grand_prix": {
+          "description": "GrandPrix is the short Grand Prix name.",
+          "example": "Brazil",
+          "type": "string"
+        },
+        "laps": {
+          "description": "Laps is the winner's completed lap count.",
+          "example": 71,
+          "type": "integer"
+        },
+        "meeting_id": {
+          "description": "MeetingID is the site's numeric meeting key.",
+          "example": 1299,
+          "type": "integer"
+        },
+        "results_slug": {
+          "description": "ResultsSlug is the results-archive slug for the meeting.",
+          "example": "brazil",
+          "type": "string"
+        },
+        "round": {
+          "description": "Round is the 1-based championship round.",
+          "example": 20,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the winner's team.",
+          "example": "McLaren",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time is the winner's race time.",
+          "example": "1:35:23.504",
+          "type": "string"
+        },
+        "winner": {
+          "description": "Winner is the race winner's name.",
+          "example": "Lando Norris",
+          "type": "string"
+        },
+        "winner_tla": {
+          "description": "WinnerTLA is the winner's three-letter abbreviation.",
+          "example": "NOR",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SeasonResultsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "results": {
+          "description": "Results is the round-ordered result list; a season that has not\nstarted yet is a valid empty list.",
+          "items": {
+            "$ref": "#/definitions/formula1.SeasonResult"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the rows belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SeasonsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "current_season": {
+          "description": "CurrentSeason is the season the site currently defaults to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "seasons": {
+          "description": "Seasons is the complete season list, newest first.",
+          "items": {
+            "$ref": "#/definitions/formula1.Season"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SessionEnum": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SessionResult": {
+      "properties": {
+        "avg_speed": {
+          "description": "AvgSpeed is the fastest lap's average speed in km/h.",
+          "example": 213.407,
+          "type": "number"
+        },
+        "driver": {
+          "description": "Driver is the driver's full name.",
+          "example": "Lando Norris",
+          "type": "string"
+        },
+        "driver_tla": {
+          "description": "DriverTLA is the driver's three-letter abbreviation.",
+          "example": "NOR",
+          "type": "string"
+        },
+        "gap": {
+          "description": "Gap is the practice session gap to the fastest lap.",
+          "example": "+0.253s",
+          "type": "string"
+        },
+        "lap": {
+          "description": "Lap is the lap the pit stop or fastest lap happened on.",
+          "example": 55,
+          "type": "integer"
+        },
+        "laps": {
+          "description": "Laps is the completed or scheduled lap count.",
+          "example": 71,
+          "type": "integer"
+        },
+        "number": {
+          "description": "Number is the driver's car number.",
+          "example": 1,
+          "type": "integer"
+        },
+        "points": {
+          "description": "Points is the championship points the row scored.",
+          "example": 25,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the numeric classification, when the cell is numeric.",
+          "example": 1,
+          "type": "integer"
+        },
+        "position_text": {
+          "description": "PositionText carries a non-numeric classification such as NC, DNF,\nDNS or DSQ; the numeric fields stay null for those rows.",
+          "example": "NC",
+          "type": "string"
+        },
+        "q1": {
+          "description": "Q1, Q2 and Q3 are the qualifying segment times; a driver who did not\nset a segment time keeps an empty string.",
+          "example": "1:30.939",
+          "type": "string"
+        },
+        "q2": {
+          "example": "1:29.207",
+          "type": "string"
+        },
+        "q3": {
+          "example": "1:27.470",
+          "type": "string"
+        },
+        "stop_time": {
+          "description": "StopTime is a pit stop's own duration.",
+          "example": "24.394",
+          "type": "string"
+        },
+        "stops": {
+          "description": "Stops is the pit-stop sequence number on the pit-stop summary.",
+          "example": 1,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the constructor the row shows.",
+          "example": "McLaren",
+          "type": "string"
+        },
+        "time": {
+          "description": "Time is the classified time, retired text, practice time or grid time.",
+          "example": "1:35:23.504",
+          "type": "string"
+        },
+        "time_of_day": {
+          "description": "TimeOfDay is the clock time of a pit stop or fastest lap.",
+          "example": "15:17:01",
+          "type": "string"
+        },
+        "total_time": {
+          "description": "TotalTime is a pit stop's cumulative time.",
+          "example": "24.394",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.SessionResultsResponse": {
+      "properties": {
+        "circuit": {
+          "description": "Circuit is the circuit and city line the page renders.",
+          "example": "Autódromo José Carlos Pace, São Paulo",
+          "type": "string"
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "date_text": {
+          "description": "DateText is the raw weekend date text the page renders.",
+          "example": "06 - 08 Nov 2026",
+          "type": "string"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "grand_prix": {
+          "description": "GrandPrix is the official Grand Prix name from the page heading.",
+          "example": "FORMULA 1 MSC CRUISES GRANDE PRÊMIO DE SÃO PAULO 2026",
+          "type": "string"
+        },
+        "meeting_id": {
+          "description": "MeetingID is the numeric meeting key.",
+          "example": 1299,
+          "type": "integer"
+        },
+        "results": {
+          "description": "Results is the classified row list; a session the site has no data\nfor is a valid empty list.",
+          "items": {
+            "$ref": "#/definitions/formula1.SessionResult"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the meeting belongs to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "session": {
+          "description": "Session is the requested canonical session value.",
+          "example": "race-result",
+          "type": "string"
+        },
+        "session_label": {
+          "description": "SessionLabel is the page's own session label, such as RACE RESULT.",
+          "example": "RACE RESULT",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.Stat": {
+      "properties": {
+        "name": {
+          "description": "Name is the profile's own label, such as Season Points.",
+          "example": "Season Points",
+          "type": "string"
+        },
+        "value": {
+          "description": "Value is the rendered value, kept as text so ratios and suffixed\nvalues such as 1 (x9) survive unchanged.",
+          "example": "390",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamGridResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the site's team grid page currently displays.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "teams": {
+          "description": "Teams is the current team grid.",
+          "items": {
+            "$ref": "#/definitions/formula1.GridTeam"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamInfo": {
+      "properties": {
+        "career_stats": {
+          "description": "CareerStats are the career statistics.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        },
+        "drivers": {
+          "description": "Drivers are the current drivers the profile lists.",
+          "items": {
+            "$ref": "#/definitions/formula1.DriverLink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Name is the team name from the page title.",
+          "example": "Mercedes",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the season statistics describe.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "season_stats": {
+          "description": "SeasonStats are the current-season statistics.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "description": "Slug is the requested profile slug.",
+          "example": "mercedes",
+          "type": "string"
+        },
+        "team_stats": {
+          "description": "TeamStats are the profile facts such as base and team chief.",
+          "items": {
+            "$ref": "#/definitions/formula1.Stat"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "team": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/formula1.TeamInfo"
+            }
+          ],
+          "description": "Team is the parsed profile."
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamSeasonResultsResponse": {
+      "properties": {
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "rounds": {
+          "description": "Rounds is the round-ordered points list.",
+          "items": {
+            "$ref": "#/definitions/formula1.TeamSeasonRound"
+          },
+          "type": "array"
+        },
+        "season": {
+          "description": "Season is the season the rows belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "team": {
+          "description": "Team is the display name from the page title.",
+          "example": "MERCEDES",
+          "type": "string"
+        },
+        "team_slug": {
+          "description": "TeamSlug is the team value from the request; the upstream page treats\nit case-insensitively.",
+          "example": "mercedes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamSeasonRound": {
+      "properties": {
+        "date": {
+          "description": "Date is the raw weekend date text the page renders.",
+          "example": "08 Mar",
+          "type": "string"
+        },
+        "grand_prix": {
+          "description": "GrandPrix is the short Grand Prix name.",
+          "example": "Australia",
+          "type": "string"
+        },
+        "points": {
+          "description": "Points is the points the team scored in that round.",
+          "example": 43,
+          "type": "number"
+        },
+        "round": {
+          "description": "Round is the 1-based championship round of the meeting this row links\nto, joined by meeting id from the season's results archive table (the\nsame value Meeting.Round carries). It is not the row's position: the\npage lists only rounds the team appears in. It is omitted (0) when the\nmeeting is not in the season's results table.",
+          "example": 4,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamStanding": {
+      "properties": {
+        "points": {
+          "description": "Points is the season points total.",
+          "example": 652,
+          "type": "number"
+        },
+        "position": {
+          "description": "Position is the championship position.",
+          "example": 1,
+          "type": "integer"
+        },
+        "team": {
+          "description": "Team is the constructor name.",
+          "example": "Mercedes",
+          "type": "string"
+        },
+        "team_slug": {
+          "description": "TeamSlug is the team identifier from the standings link.",
+          "example": "mercedes",
+          "type": "string"
+        },
+        "team_url": {
+          "description": "TeamURL is the constructor's season standings page.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "formula1.TeamStandingsResponse": {
+      "properties": {
+        "available": {
+          "description": "Available reports whether the site publishes a constructors' table\nfor the season. The constructors' championship started in 1958, so a\npre-1958 season is a valid response with no standings and\navailable=false; the page carries no explicit empty marker there.",
+          "example": true,
+          "type": "boolean"
+        },
+        "count": {
+          "description": "Count is the number of rows in this response.",
+          "example": 23,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "description": "FetchedAt is the UTC fetch timestamp in RFC3339.",
+          "example": "2026-11-09T10:30:00Z",
+          "type": "string"
+        },
+        "season": {
+          "description": "Season is the season the standings belong to.",
+          "example": 2026,
+          "type": "integer"
+        },
+        "source_url": {
+          "description": "SourceURL is the upstream page that produced the response.",
+          "example": "https://www.formula1.com/en/results/2026/races",
+          "type": "string"
+        },
+        "standings": {
+          "description": "Standings is the position-ordered table.",
+          "items": {
+            "$ref": "#/definitions/formula1.TeamStanding"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/formula1/driver": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one driver profile: full name, team, nationality and car number, the season the statistics describe, the current-season statistics (grand prix and sprint results, points and positions) and the career statistics, plus identity facts such as date and place of birth. The nested-statistics label and value are kept as text so suffixed values such as \"1 (x9)\" survive unchanged.",
+        "operationId": "formula1-driver",
+        "parameters": [
+          {
+            "description": "Driver profile slug from a season page or standings row, such as kimi-antonelli example(kimi-antonelli)",
+            "in": "query",
+            "name": "driver_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "kimi-antonelli"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.DriverResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 driver profile",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/driver-grid": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current race grid: each driver's first and last name, team, nationality, team colour, profile slug and profile URL. The grid page has no season selector (a season query is ignored upstream), so the route describes the season the page header names and reports that season in the payload. The grid is the current race line-up and can be smaller than the standings row set, which also lists mid-season substitutes.",
+        "operationId": "formula1-driver-grid",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.DriverGridResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "The Formula 1 driver grid the site currently shows",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/driver-season-results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one driver's per-round results for a season: round, Grand Prix name, weekend date, the constructor the driver raced for in that round, finishing position or a non-numeric classification such as DNF, NC or DSQ, and the points scored. The page lists the rounds the driver appears in, not every round of the championship; each row's round is the championship round of its meeting, joined by meeting id from the season's results archive table, and is omitted when that meeting cannot be matched. The driver code is the page's real key; the slug only builds the URL and a wrong slug still serves the driver.",
+        "operationId": "formula1-driver-season-results",
+        "parameters": [
+          {
+            "description": "Uppercase driver code from formula1-driver-standings, such as ANDANT01 example(ANDANT01)",
+            "in": "query",
+            "name": "driver_code",
+            "required": true,
+            "type": "string",
+            "x-example": "ANDANT01"
+          },
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Driver profile slug used only in the upstream URL; a placeholder is used when omitted example(kimi-antonelli)",
+            "in": "query",
+            "name": "driver_slug",
+            "type": "string",
+            "x-example": "kimi-antonelli"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.DriverSeasonResultsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 driver's race-by-race results for a season",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/driver-standings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's drivers' championship table: position, driver name and abbreviation, nationality, team, points, and the driver code, profile slug and standings URLs the page links to. The results archive covers 1950 through the current season.",
+        "operationId": "formula1-driver-standings",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.DriverStandingsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 drivers' championship standings",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/circuits": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the F1 Fantasy circuit configuration feed exactly as the site publishes it: one entry per meeting with the meeting id and number and the session list (session id, name, type, number, ISO 8601 start and end dates, FOM meeting session key, series). The feed is language independent and takes no parameters.",
+        "operationId": "formula1-fantasy-circuits",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyCircuitsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy circuit configurations",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/player-stats": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the F1 Fantasy statistics popup feed for one player exactly as the site publishes it: the player id and skill, per-gameday, per-tour, per-fixture and per-match statistics (points, prices, positions). player_id is the PlayerId of a row in formula1-fantasy-players (drivers and constructors share one id space). An id the feed does not publish returns HTTP 404. The payload is returned verbatim in data.",
+        "operationId": "formula1-fantasy-player-stats",
+        "parameters": [
+          {
+            "description": "F1 Fantasy PlayerId of a driver or constructor, taken from formula1-fantasy-players",
+            "in": "query",
+            "maximum": 999999,
+            "minimum": 1,
+            "name": "player_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 18
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyPlayerStatsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy statistics for one driver or constructor",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/players": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the F1 Fantasy player feed for one gameday exactly as fantasy.formula1.com publishes it: all 22 drivers and 11 constructors with price (Value, OldPlayerValue), team, country, driver code, overall and gameday points, qualifying, race and sprint points, selection and captain percentages, per-session points and additional stats. gameday_id is one race weekend (1 up to the last published round, 23 in 2026); take it from the schedule feed (GamedayId) or the constraints reference feed (the current gameday). An unpublished gameday returns HTTP 404. The payload is returned verbatim in data, so every upstream field is preserved.",
+        "operationId": "formula1-fantasy-players",
+        "parameters": [
+          {
+            "description": "F1 Fantasy gameday id: one per race weekend, from 1 to the last published round (23 in 2026); discover ids with formula1-fantasy-schedule",
+            "in": "query",
+            "maximum": 99,
+            "minimum": 1,
+            "name": "gameday_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyPlayersResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy drivers and constructors for one gameday",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/reference": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one parameterless F1 Fantasy reference feed exactly as the site publishes it. resource selects the feed: boosters (chip ids, names and active gamedays), constraints (current gameday id, matchday, phase, team budget and deadline), countries (country list), live-state (feed version stamps, kill switches, live flag), web-config (web application configuration), web-config-bundle (configuration, Cloudinary paths, boosters and constraints in one read), cloudinary (image path configuration), menu-items (site navigation), partners (global and official partners), eos-config (end-of-season configuration) or mini-leagues (the featured mini-leagues).",
+        "operationId": "formula1-fantasy-reference",
+        "parameters": [
+          {
+            "description": "Reference feed: boosters, constraints, countries, live-state, web-config, web-config-bundle, cloudinary, menu-items, partners, eos-config or mini-leagues",
+            "enum": [
+              "boosters",
+              "constraints",
+              "countries",
+              "live-state",
+              "web-config",
+              "web-config-bundle",
+              "cloudinary",
+              "menu-items",
+              "partners",
+              "eos-config",
+              "mini-leagues"
+            ],
+            "in": "query",
+            "name": "resource",
+            "required": true,
+            "type": "string",
+            "x-example": "constraints"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyReferenceResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy reference feeds",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/schedule": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the F1 Fantasy race-weekend schedule exactly as the site publishes it: one row per session (qualifying, sprint qualifying, race) with the gameday and race ids, session start and end dates, lock and current flags, meeting id, number, name, official name, location, country and circuit, the team limits and substitution rules and the next deadline. view=sessions (default) is the flat fixture list; view=combined is the site bundle that carries the same fixtures next to the per-meeting circuit configurations. The feed is language independent.",
+        "operationId": "formula1-fantasy-schedule",
+        "parameters": [
+          {
+            "description": "Schedule shape: sessions (flat fixture list, default) or combined (fixtures plus circuit configurations)",
+            "enum": [
+              "sessions",
+              "combined"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string",
+            "x-example": "sessions"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyScheduleResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy race-weekend schedule",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/fantasy/translations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the F1 Fantasy web user-interface translation map for one language exactly as the site publishes it: a flat object of about 2,300 text keys (team creation, boosters, leagues, statistics, error messages). The language set is the closed list the site ships: en (default), de, es, fr, it, nl and pt-br. count is the number of keys.",
+        "operationId": "formula1-fantasy-translations",
+        "parameters": [
+          {
+            "description": "Translation language: en (default), de, es, fr, it, nl or pt-br",
+            "enum": [
+              "en",
+              "de",
+              "es",
+              "fr",
+              "it",
+              "nl",
+              "pt-br"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FantasyTranslationsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 Fantasy UI translation map",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/filters": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the pinned value space the Formula1 routes validate locally: the eleven session-result views with their page labels, the four season awards, the accepted season range per route class, the current season, and the discovery notes for driver codes, team values, meeting ids and the two slug spaces. The site publishes no value-listing endpoint for these; the values are read from its own page navigation and covered by exact-set tests. No upstream call is made.",
+        "operationId": "formula1-filters",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.FiltersResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the pinned Formula 1 request values",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/awards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's award dropdown: the four award labels and the absolute extension path that returns each award's per-round winners. The award values match formula1-json-season-award's award enum.",
+        "operationId": "formula1-json-awards",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through next season example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONAwardsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 season awards from the JSON API",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/constructors": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's constructor dropdown: each team's value (the standings identifier), name, logo image and team colour codes. This is the discovery surface for the team value formula1-team-season-results accepts.",
+        "operationId": "formula1-json-constructors",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through next season example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONConstructorsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 constructors from the JSON API",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/driver-assembly": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one driver's full editorial assembly payload exactly as the API sends it: the driver reference and identifier, SEO copy, profile and logo images, shop link, results-archive CTA, pull quote, vertical video stories, gallery images and the related article/video assemblies. Use either `reference` (the alphanumeric driver code from formula1-json-drivers) or `identifier` (the driver slug), never both.",
+        "operationId": "formula1-json-driver-assembly",
+        "parameters": [
+          {
+            "description": "Alphanumeric driver reference from formula1-json-drivers, such as ALEALB01 example(ALEALB01)",
+            "in": "query",
+            "name": "reference",
+            "type": "string",
+            "x-example": "ALEALB01"
+          },
+          {
+            "description": "Driver identifier (lowercase letters and hyphens) such as alexander-albon example(alexander-albon)",
+            "in": "query",
+            "name": "identifier",
+            "type": "string",
+            "x-example": "alexander-albon"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONDriverAssemblyResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 driver's editorial assembly",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/drivers": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's driver dropdown: each driver's code (the value formula1-driver-season-results and the HTML standings rows use), display names, name format, avatar image and team colour codes. A season with no driver entries returns an empty list.",
+        "operationId": "formula1-json-drivers",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through next season example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONDriversResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 driver codes from the JSON API",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/editorial": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one editorial resource exactly as the API sends it: the season event listing (every round with its event slug, official name, circuit facts and dates), the driver listing, the constructor listing, the atom race calendar (meeting dates with city and timezone) or the results archive metadata. The resource is a closed set; every resource except race-calendar requires a season, and race-calendar rejects one.",
+        "operationId": "formula1-json-editorial",
+        "parameters": [
+          {
+            "description": "Resource: events, driver-listing, constructor-listing, race-calendar or results-archive",
+            "enum": [
+              "events",
+              "driver-listing",
+              "constructor-listing",
+              "race-calendar",
+              "results-archive"
+            ],
+            "in": "query",
+            "name": "resource",
+            "required": true,
+            "type": "string",
+            "x-example": "events"
+          },
+          {
+            "description": "Four-digit championship year; required for events, driver-listing, constructor-listing and results-archive, and not accepted for race-calendar example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONEditorialResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 editorial JSON resources",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/event-tracker": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the event tracker payload the site's own front end reads: the current season context (season year, current or next meeting key, event and season state), the current meeting's identity and dates, the live-timing and static replay base URLs, and any published race results. This is the current-event surface; the URLs it names are not fetched by any route (live timing stays out of scope).",
+        "operationId": "formula1-json-event-tracker",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONEventTrackerResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 event tracker: current season context and live-timing source",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/meeting-datasets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one meeting's dataset dropdown: each dataset's label, its relative path (with the meeting or session parameters), whether it is a session result, whether it is available and the editorial session type. This is the discovery surface for the dataset values formula1-json-results accepts for that meeting; a sprint dataset appears only on sprint weekends.",
+        "operationId": "formula1-json-meeting-datasets",
+        "parameters": [
+          {
+            "description": "Four-digit championship year example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Numeric meeting id from formula1-json-meetings example(1299)",
+            "in": "query",
+            "name": "meeting",
+            "required": true,
+            "type": "integer",
+            "x-example": 1299
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONMeetingDatasetsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 session datasets for one meeting, from the JSON API",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/meetings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's meeting dropdown from formula1.com's own JSON API: each meeting's numeric id, name, country code and ISO country name, and which one the site marks as current. Use the id with formula1-json-results and formula1-json-meeting-datasets; the JSON API requires the site's embedded public-bundle key, which this service rediscovers on first use and refreshes when the gateway rejects it.",
+        "operationId": "formula1-json-meetings",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through next season example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONMeetingsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 meeting ids from the JSON API",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/race-assembly": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one race weekend's full editorial assembly payload exactly as the API sends it: the structured data (fomRaceId, season, identifier, SEO copy, brand colour and images), the session schedule (race.meetingSessions with session codes, names and UTC start/end times), the circuit description, session link sets, promotional content and the related article/video assemblies. Use either `meeting` or `season`+`identifier`, never both. Identifiers match the race-hub event slugs from formula1-race-calendar.",
+        "operationId": "formula1-json-race-assembly",
+        "parameters": [
+          {
+            "description": "Numeric meeting id from formula1-json-meetings; use it alone example(1299)",
+            "in": "query",
+            "name": "meeting",
+            "type": "integer",
+            "x-example": 1299
+          },
+          {
+            "description": "Four-digit championship year for the season+identifier mode example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Race identifier (lowercase letters, numbers, hyphens) such as brazil; required with season example(brazil)",
+            "in": "query",
+            "name": "identifier",
+            "type": "string",
+            "x-example": "brazil"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONRaceAssemblyResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 race weekend's editorial assembly",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one session dataset's full JSON payload for a meeting, exactly as formula1.com's own API returns it: session metadata, the result rows with every field the API sends, classification codes, gaps, lap counts, points, qualifying segment times and the meeting block. The dataset is the closed set from formula1-json-meeting-datasets; practice requires its numbered session and every other dataset rejects one. The payload is kept verbatim in data, so no rich field is reshaped or dropped.",
+        "operationId": "formula1-json-results",
+        "parameters": [
+          {
+            "description": "Numeric meeting id from formula1-json-meetings example(1299)",
+            "in": "query",
+            "name": "meeting",
+            "required": true,
+            "type": "integer",
+            "x-example": 1299
+          },
+          {
+            "description": "Dataset: race, qualifying, starting-grid, pitstops, fastestlaps, sprint, sprint-grid, sprint-shootout or practice",
+            "enum": [
+              "race",
+              "qualifying",
+              "starting-grid",
+              "pitstops",
+              "fastestlaps",
+              "sprint",
+              "sprint-grid",
+              "sprint-shootout",
+              "practice"
+            ],
+            "in": "query",
+            "name": "dataset",
+            "required": true,
+            "type": "string",
+            "x-example": "race"
+          },
+          {
+            "description": "Practice session, 1 to 3; required for the practice dataset and rejected for the others example(1)",
+            "in": "query",
+            "name": "session",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONResultsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 session dataset's rich JSON payload",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/season-award": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season award extension payload exactly as the API sends it: the award text, call-to-action, article or video tags, and the per-round winner data with classified times, driver and team references. The award enum is the closed set the JSON API publishes; a season that predates an award is a valid empty data list.",
+        "operationId": "formula1-json-season-award",
+        "parameters": [
+          {
+            "description": "Four-digit championship year example(2026)",
+            "in": "query",
+            "name": "season",
+            "required": true,
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Award: fastest-laps, pole-positions, fastest-pit-stops or driver-of-the-day",
+            "enum": [
+              "fastest-laps",
+              "pole-positions",
+              "fastest-pit-stops",
+              "driver-of-the-day"
+            ],
+            "in": "query",
+            "name": "award",
+            "required": true,
+            "type": "string",
+            "x-example": "pole-positions"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONSeasonAwardResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 season award's rich JSON payload",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/json/team-assembly": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one team's full editorial assembly payload exactly as the API sends it: the team key and identifier, SEO copy, profile and logo images, shop link, profile text, vertical video stories, gallery images and the related article/video assemblies. Use either `key` (the numeric teamKey from formula1-json-editorial resource=constructor-listing) or `identifier` (the team slug), never both.",
+        "operationId": "formula1-json-team-assembly",
+        "parameters": [
+          {
+            "description": "Numeric team key from the constructor listing, such as 543 example(543)",
+            "in": "query",
+            "name": "key",
+            "type": "string",
+            "x-example": "543"
+          },
+          {
+            "description": "Team identifier (lowercase letters, numbers and hyphens) such as mercedes example(mercedes)",
+            "in": "query",
+            "name": "identifier",
+            "type": "string",
+            "x-example": "mercedes"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.JSONTeamAssemblyResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 team's editorial assembly",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/meetings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's Grand Prix weekends in championship order with the site's numeric meeting id, the results-archive slug, the Grand Prix name, the weekend date and the winner's race result once the round has run. The meeting id is the only stable race key and is the selector the session-results route takes; on a detail URL the season and slug segments are decorative.",
+        "operationId": "formula1-meetings",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.MeetingsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 meetings with numeric meeting ids for one season",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/race-calendar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the season's published calendar: every Grand Prix weekend including future rounds and pre-season testing, with the race-hub event slug, the short and official event names, the host country, the parsed weekend start and end dates, the completed marker and the championship round. The event slug is the race-hub selector and is a different slug space from the results-archive slug; winners come from the season-results route.",
+        "operationId": "formula1-race-calendar",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 2018 through next season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.RaceCalendarResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 race calendar for one season",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/race-hub": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one race weekend's hub: the event's official name, description, host location and weekend bounds from the page's schema.org structured data, the published session schedule with UTC start and end times, the circuit facts (length, first Grand Prix, lap count) and, once the race has run, the top-five result table. The event slug is the race-hub slug from formula1-race-calendar and is a different slug space from the results-archive slug.",
+        "operationId": "formula1-race-hub",
+        "parameters": [
+          {
+            "description": "Race-hub event slug from formula1-race-calendar, such as brazil or united-arab-emirates example(brazil)",
+            "in": "query",
+            "name": "event_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "brazil"
+          },
+          {
+            "description": "Four-digit championship year, 2018 through next season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.RaceHubResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 race weekend hub",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/season-awards": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season award's per-round winner list: the DHL Fastest Lap, Pirelli Pole Position, DHL Fastest Pit Stop (a team award) or Salesforce Driver of the Day. Each row carries the round, numeric meeting id, Grand Prix name, winner and the award time where the page renders one. An award the site does not publish for the requested season returns HTTP 400 with an explicit message.",
+        "operationId": "formula1-season-awards",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Season award: fastest-laps, pole-positions, fastest-pit-stops or driver-of-the-day",
+            "enum": [
+              "fastest-laps",
+              "pole-positions",
+              "fastest-pit-stops",
+              "driver-of-the-day"
+            ],
+            "in": "query",
+            "name": "award",
+            "required": true,
+            "type": "string",
+            "x-example": "pole-positions"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.SeasonAwardsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 season award winners by round",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/season-results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's completed rounds: round number, numeric meeting id, results-archive slug, Grand Prix name, weekend date, race winner with abbreviation, winning team, lap count and race time. A season that has not started yet is a valid empty result.",
+        "operationId": "formula1-season-results",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.SeasonResultsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 season results table",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/seasons": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns every championship season the formula1.com results archive publishes, newest first, with the season the site currently defaults to marked as current. This is the discovery surface for the season parameter the other Formula 1 routes accept: the archive covers 1950 through the current season.",
+        "operationId": "formula1-seasons",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.SeasonsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 seasons published by the results archive",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/session-results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one session's classified table for a meeting: race, qualifying, starting grid, practice 1 to 3, pit-stop summary, fastest laps or the three sprint sessions. The meeting id is the real selector; the season and slug parameters only build the upstream URL and are decorative on the site's own detail pages. A session the site has no data for (a sprint view on a non-sprint weekend, or a practice session the weekend did not run) is a valid empty result.",
+        "operationId": "formula1-session-results",
+        "parameters": [
+          {
+            "description": "Numeric meeting id from formula1-meetings, such as 1299 example(1299)",
+            "in": "query",
+            "name": "meeting_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1299
+          },
+          {
+            "description": "Session view: race-result, qualifying, starting-grid, practice-1, practice-2, practice-3, pit-stop-summary, fastest-laps, sprint-results, sprint-grid or sprint-qualifying",
+            "enum": [
+              "race-result",
+              "qualifying",
+              "starting-grid",
+              "practice-1",
+              "practice-2",
+              "practice-3",
+              "pit-stop-summary",
+              "fastest-laps",
+              "sprint-results",
+              "sprint-grid",
+              "sprint-qualifying"
+            ],
+            "in": "query",
+            "name": "session",
+            "required": true,
+            "type": "string",
+            "x-example": "race-result"
+          },
+          {
+            "description": "Four-digit season used in the upstream URL only; the meeting id selects the data. Defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          },
+          {
+            "description": "Results-archive slug used in the upstream URL only; the meeting id selects the data. Defaults to a fixed placeholder example(brazil)",
+            "in": "query",
+            "name": "meeting_slug",
+            "type": "string",
+            "x-example": "brazil"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.SessionResultsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 session result table by meeting id",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/team": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one team profile: team name, the current drivers the profile lists with their profile slugs, the season the statistics describe, the current-season statistics and the career statistics, plus profile facts such as full team name, base, team chief and power unit.",
+        "operationId": "formula1-team",
+        "parameters": [
+          {
+            "description": "Team profile slug from a season page or standings row, such as mercedes example(mercedes)",
+            "in": "query",
+            "name": "team_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "mercedes"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.TeamResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 team profile",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/team-grid": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current team grid: each team's name, team colour, profile slug, profile URL and the drivers the card names. The team page has no season selector (a season query is ignored upstream), so the route describes the season the page header names and reports that season in the payload.",
+        "operationId": "formula1-team-grid",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.TeamGridResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "The Formula 1 team grid the site currently shows",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/team-season-results": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one team's per-round points for a season: round, Grand Prix name, weekend date and the points the team scored in that round. The page lists the rounds the team appears in; each row's round is the championship round of its meeting, joined by meeting id from the season's results archive table, and is omitted when that meeting cannot be matched. The team value comes from formula1-team-standings and the upstream page matches it case-insensitively, so Mercedes and mercedes both serve the same team.",
+        "operationId": "formula1-team-season-results",
+        "parameters": [
+          {
+            "description": "Results-archive team value from formula1-team-standings, such as Mercedes or Williams-Renault; matched case-insensitively example(Mercedes)",
+            "in": "query",
+            "name": "team",
+            "required": true,
+            "type": "string",
+            "x-example": "Mercedes"
+          },
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.TeamSeasonResultsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "One Formula 1 team's race-by-race points for a season",
+        "tags": [
+          "formula1"
+        ]
+      }
+    },
+    "/formula1/team-standings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one season's constructors' championship table: position, team, points and the team standings URL. The constructors' championship started in 1958; a pre-1958 season returns available=false with an empty table, and a season the site has not published yet returns an empty table.",
+        "operationId": "formula1-team-standings",
+        "parameters": [
+          {
+            "description": "Four-digit championship year, 1950 through the current season; defaults to the current season example(2026)",
+            "in": "query",
+            "name": "season",
+            "type": "integer",
+            "x-example": 2026
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/formula1.TeamStandingsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Formula 1 constructors' championship standings",
+        "tags": [
+          "formula1"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "formula1"
+    }
+  ]
+}
